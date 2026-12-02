@@ -1,0 +1,447 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="google-site-verification" content="CjkdY6BqKWAVmQ78_iSq6J7ZZ9AoL7-CjFVBYGg9FU4" />
+<link rel="shortcut icon" href="https://wiki.ros.org/custom/favicon.ico" type="image/ico" />
+<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.3/css/bootstrap.min.css" />
+<script src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://wiki.ros.org/custom/js/sorttable.js"></script>
+<script type="text/javascript" src="https://wiki.ros.org/custom/libraries/jquery.min.js"></script>                         
+<script type="text/javascript" src="https://wiki.ros.org/custom/js/seesaw.js"></script> 
+<script type="text/javascript" src="https://wiki.ros.org/custom/js/rosversion.js"></script> 
+<!--script type="text/javascript" src="/custom/libraries/RGraph.common.core.js" ></script Used for metrics only, should be conditional, not at the top-->
+<!--script type="text/javascript" src="/custom/libraries/RGraph.bar.js" ></script same as above -->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-17821189-2']);
+  _gaq.push(['_setDomainName', 'wiki.ros.org']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>ROS/Tutorials/NavigatingTheFilesystem - ROS Wiki</title>
+<script type="text/javascript" src="https://wiki.ros.org/moin_static197/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="https://wiki.ros.org/moin_static197/rostheme/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="https://wiki.ros.org/moin_static197/rostheme/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="https://wiki.ros.org/moin_static197/rostheme/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="https://wiki.ros.org/moin_static197/rostheme/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static197/rostheme/css/msie.css">
+<![endif]-->
+
+
+
+
+<link rel="canonical" href="NavigatingTheFilesystem.html" />
+
+<link rel="Start" href="https://wiki.ros.org/Documentation">
+<link rel="Alternate" title="Wiki Markup" href="https://wiki.ros.org/action/raw/ROS/Tutorials/NavigatingTheFilesystem?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="https://wiki.ros.org/action/print/ROS/Tutorials/NavigatingTheFilesystem?action=print">
+<link rel="Up" href="https://wiki.ros.org/ROS/Tutorials">
+<link rel="Appendix" title="filesystem_layout.png" href="https://wiki.ros.org/ROS/Tutorials/NavigatingTheFilesystem?action=AttachFile&amp;do=view&amp;target=filesystem_layout.png">
+<link rel="Search" href="https://wiki.ros.org/FindPage">
+<link rel="Index" href="https://wiki.ros.org/TitleIndex">
+<link rel="Glossary" href="https://wiki.ros.org/WordIndex">
+<link rel="Help" href="https://wiki.ros.org/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EVD5Z6G6NH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EVD5Z6G6NH');
+</script>
+
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+if(f) f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+if(e) {
+  searchChange(e);
+  searchBlur(e);
+}
+
+function handleSubmit() {
+  var f = document.getElementById('searchform');
+  var t = document.getElementById('searchinput');
+  var r = document.getElementById('real_searchinput');
+
+  //alert("handleSubmit "+ t.value);
+  if(t.value.match(/review/)) {
+    r.value = t.value;
+  } else {
+    //r.value = t.value + " -PackageReviewCategory -StackReviewCategory -M3Review -DocReview -ApiReview -HelpOn -BadContent -LocalSpellingWords";
+    r.value = t.value + " -PackageReviewCategory -StackReviewCategory -DocReview -ApiReview";
+  }
+  //return validate(f);
+}
+//-->
+</script>
+
+<div id="dpage">
+  <div id="dpage-inner">
+    <div id="header"><div id="topnav">
+
+<!-- Alert box -->
+<!-- To enable/disable the alert box, uncomment/comment the block below and update the content below the button. -->
+    <div class="alert alert-info alert-dismissable" style="text-align: center;">
+
+<script>
+jQuery(function( $ ){
+    alert_box_name = 'roswiki_eol_alert'
+    state = localStorage.getItem(alert_box_name);
+    if (!state) {
+      localStorage.setItem(alert_box_name, 'open');
+    }
+    state = localStorage.getItem(alert_box_name);
+    if (state == 'closed') {
+        $( '#topnav .alert' ).hide();
+    }
+    $( '.close' ).click(function () {
+	console.log('in .close.click');
+        localStorage.setItem(alert_box_name, 'closed');
+        $( '#topnav .alert' ).hide();
+  });
+});
+</script>
+      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+      The last ROS 1 release Noetic will go end of life on <a href="https://www.ros.org/blog/noetic-eol/">May 31st</a> with that the ROS Wiki (this website) will also be EOL and transition to being an archive.
+    <strong>Maintainers:</strong>Please migrate any wiki content into your package's README.md file.
+    If you need more help on migrating code please see this <a href="https://docs.ros.org/en/rolling/How-To-Guides/Migrating-from-ROS1.html">migration guide</a>.
+    Or watch Shane&#39;s <a href="https://vimeo.com/1026038503?share=copy#t=392.022">Lightning Talk from ROSCon 2024</a>.
+    </div>
+
+<!-- End Alert box -->
+
+      <table id="topnav-table">
+        <tr>
+          <td width="300" valign="top"><a href="https://wiki.ros.org/"><img border="0" src="https://wiki.ros.org/custom/images/ros_org.png" alt="ros.org" width="238" height="51"/></a></td>
+          <td width="500" valign="middle">
+            <a href="http://www.ros.org/about-ros">About</a>
+            |
+            <a href="https://wiki.ros.org/Support">Support</a>
+            |
+            <a href="http://discourse.ros.org/">Discussion Forum</a>
+            |
+            <a href="http://index.ros.org/">Index</a>
+            |
+            <a href="http://status.ros.org/">Service Status</a>
+            |
+            <a href="https://robotics.stackexchange.com/questions/tagged/ros">ros @ Robotics Stack Exchange</a>
+          </td>
+
+      </tr>
+      <tr>
+        <td colspan="3" height="53" width="1024"><nobr><img src="https://wiki.ros.org/custom/images/menu_left.png" width="17" height="53" alt=""/><a href="https://wiki.ros.org/"><img
+        border="0" src="https://wiki.ros.org/custom/images/menu_documentation.png" width="237" height="53" alt="Documentation" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_spacer.png" width="69" height="53" /><a href="https://index.ros.org/?search_packages=true"><img border="0"
+        src="https://wiki.ros.org/custom/images/menu_browse_software.png" width="268" height="53" alt="Browse Software" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_spacer.png" width="69" height="53" /><a href="https://discourse.ros.org/c/general"><img border="0"
+        src="https://wiki.ros.org/custom/images/menu_news.png" width="84" height="53" alt="News" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_spacer.png" width="69" height="53" /><a href="https://wiki.ros.org/ROS/Installation"><img border="0"
+        src="https://wiki.ros.org/custom/images/menu_download.png" width="151" height="53" alt="Download" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_right.png" width="60" height="53" /></nobr></td>
+
+      </tr>
+    </table> <!-- topnav-table -->
+
+    </div> <!-- /#topav -->
+  </div> <!-- /#header -->
+
+
+<div id="header2">
+
+<ul id="pagelocation">
+<li><a href="https://wiki.ros.org/ROS">ROS</a></li><li><a href="https://wiki.ros.org/ROS/Tutorials">Tutorials</a></li><li><a href="NavigatingTheFilesystem.html">NavigatingTheFilesystem</a></li>
+</ul>
+
+<div id="locationline">
+</div>
+</div>
+
+<div id="sidebar">
+<h4>ROS 2 Documentation</h4><p>The ROS Wiki is for ROS 1. Are you using ROS 2 (<a href="http://docs.ros.org/en/humble/">Humble</a>, <a href="http://docs.ros.org/en/iron/">Iron</a>, or <a href="http://docs.ros.org/en/rolling/">Rolling</a>)? <br><a href="http://docs.ros.org">Check out the ROS 2 Project Documentation</a><br>Package specific documentation can be found on <a href="https://index.ros.org">index.ros.org</a></p>
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="https://wiki.ros.org/Distributions">Distributions</a></li><li class="wikilink"><a href="https://wiki.ros.org/ROS/Installation">ROS/Installation</a></li><li class="wikilink"><a href="https://wiki.ros.org/ROS/Tutorials">ROS/Tutorials</a></li><li class="wikilink"><a href="https://wiki.ros.org/RecentChanges">RecentChanges</a></li><li class="current"><a href="NavigatingTheFilesystem.html">NavigatingTheFilesystem</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="NavigatingTheFilesystem.html#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="https://wiki.ros.org/action/info/ROS/Tutorials/NavigatingTheFilesystem?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="https://wiki.ros.org/action/AttachFile/ROS/Tutorials/NavigatingTheFilesystem?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="NavigatingTheFilesystem.html">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="RenderAsDocbook">Render as Docbook</option>
+<option value="show" disabled class="disabled">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="CopyPage">Copy Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="MyPages">My Pages</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="CreatePdfDocument">CreatePdfDocument</option>
+<option value="Load">Load</option>
+<option value="RawFile">RawFile</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="https://wiki.ros.org/action/login/ROS/Tutorials/NavigatingTheFilesystem?action=login" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span><span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><span class="anchor" id="line-12"></span><span class="anchor" id="line-13"></span><span class="anchor" id="line-14"></span><span class="anchor" id="line-15"></span><span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span><p class="line867"><span class="anchor" id="line-1-1"></span><span class="anchor" id="line-2-1"></span><div><table><tbody><tr>  <td style="background-color: #cce0ff"><strong>Note:</strong> This tutorial assumes that you have completed the previous tutorials:   <a href="https://wiki.ros.org/ROS/Tutorials/InstallingandConfiguringROSEnvironment">Installing and Configuring Your ROS Environment</a>. </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-3-1"></span><span class="anchor" id="line-4-1"></span><span class="anchor" id="line-5-1"></span><span class="anchor" id="line-6-1"></span><div><table><tbody><tr>  <td style="background-color: #bbceee"> <img alt="(!)" height="15" src="https://wiki.ros.org/moin_static197/rostheme/img/idea.png" title="(!)" width="15" /> Please ask about problems and questions regarding this tutorial on <a class="http" href="http://answers.ros.org">answers.ros.org</a>. Don't forget to include in your question the link to this page, the versions of your OS &amp; ROS, and also add appropriate tags.</td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-7-1"></span><span class="anchor" id="line-8-1"></span><span class="anchor" id="line-9-1"></span>
+<h1 id="Navigating_the_ROS_Filesystem">Navigating the ROS Filesystem</h1>
+<span class="anchor" id="line-10-1"></span><strong>Description:</strong> This tutorial introduces ROS filesystem concepts, and covers using the roscd, rosls, and <a href="https://wiki.ros.org/rospack">rospack</a> commandline tools.<br>
+<br>
+ <span class="anchor" id="line-11-1"></span><span class="anchor" id="line-12-1"></span><span class="anchor" id="line-13-1"></span><span class="anchor" id="line-14-1"></span><strong>Tutorial Level:</strong> BEGINNER<br>
+ <br>
+ <span class="anchor" id="line-15-1"></span><span class="anchor" id="line-16-1"></span><strong>Next Tutorial:</strong>   <a href="https://wiki.ros.org/ROS/Tutorials/CreatingPackage">Creating a ROS package</a><br>
+ <br>
+  <span class="anchor" id="line-17-1"></span><p class="line874"> <span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span><p class="line862">Select "<strong>catkin</strong>" or "<strong>rosbuild</strong>" just below. The new build system for ROS is "catkin", while "rosbuild" is the old ROS build system which was replaced by catkin. If you are new to ROS, choose <strong>catkin</strong>. Here is some more info. about each: <span class="anchor" id="line-22"></span><ol type="1"><li><p class="line891"><a href="https://wiki.ros.org/catkin">catkin</a> <span class="anchor" id="line-23"></span></li><li><p class="line891"><a href="https://wiki.ros.org/catkin/conceptual_overview">catkin/conceptual_overview</a> <span class="anchor" id="line-24"></span></li><li><p class="line891"><a href="https://wiki.ros.org/catkin_or_rosbuild">catkin_or_rosbuild</a> <span class="anchor" id="line-25"></span></li><li><p class="line891"><a href="https://wiki.ros.org/rosbuild">rosbuild</a> <span class="anchor" id="line-26"></span><span class="anchor" id="line-27"></span></li></ol><p class="line867"><script type="text/javascript">
+<!--
+// @@ Buildsystem macro
+function Buildsystem(sections) {
+    var dotversion = ".buildsystem."
+
+    // Tag shows unless already tagged
+    $.each(sections.show,
+        function() {
+            $("div" + dotversion + this).not(".versionshow,.versionhide").addClass("versionshow")
+        }
+    )
+
+    // Tag hides unless already tagged
+    $.each(sections.hide,
+        function() {
+            $("div" + dotversion + this).not(".versionshow,.versionhide").addClass("versionhide")
+        }
+    )
+
+      // Show or hide according to tag
+      $(".versionshow").removeClass("versionshow").filter("div").show()
+      $(".versionhide").removeClass("versionhide").filter("div").hide()
+}
+
+function getURLParameter(name) {
+    return decodeURIComponent(
+        (
+            new RegExp(
+                '[?|&]' + name + '=' + '([^&;]+?)(&|#|;|$)'
+            ).exec(location.search) || [,""]
+        )[1].replace(/\+/g, '%20')
+    ) || null;
+}
+
+$(document).ready(function() {
+    var activesystem = "catkin";
+    var url_distro = getURLParameter('buildsystem');
+    if (url_distro)
+    {
+        activesystem = url_distro;
+    }
+    $("div.buildsystem").not("."+activesystem).hide();
+    $("#"+activesystem).click();
+    $("input.version:hidden").each(function() {
+        var bg = $(this).attr("value").split(":");
+        $("div.version." + bg[0]).css("background-color", bg[1]).removeClass(bg[0])
+    });
+})
+ // -->
+</script>
+<span class="btn-group">
+<button id="catkin" class="btn btn-default" onClick="Buildsystem({show:['catkin'], hide:['rosbuild']});this.style.color='#e6e6e6';this.style.background='#3e4f6e';document.getElementById('rosbuild').style.background='#e6e6e6';document.getElementById('rosbuild').style.color='#3e4f6e';return false"> catkin </button>
+<button id="rosbuild" class="btn btn-default" onClick="Buildsystem({show:['rosbuild'], hide:['catkin']});this.style.color='#e6e6e6';this.style.background='#3e4f6e';document.getElementById('catkin').style.background='#e6e6e6';document.getElementById('catkin').style.color='#3e4f6e';return false"> rosbuild </button>
+</span> <span class="anchor" id="line-28"></span><span class="anchor" id="line-29"></span><p class="line867"><span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><div class="buildsystem rosbuild"><span class="anchor" id="line-1-2"></span><p class="line867"><div dir="ltr" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.content" lang="en"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.top"></span>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1"></span><p class="line867"><div class="table-of-contents"><p class="table-of-contents-heading">Contents<ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Prerequisites">Prerequisites</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Quick_Overview_of_Filesystem_Concepts">Quick Overview of Filesystem Concepts</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Filesystem_Tools">Filesystem Tools</a><ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Using_rospack_and_rosstack">Using rospack and rosstack</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Using_roscd">Using roscd</a><ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Subdirectories">Subdirectories</a></li></ol></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Special_cases_for_roscd">Special cases for roscd</a><ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.roscd_with_no_arguments">roscd with no arguments</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.roscd_log">roscd log</a></li></ol></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Using_rosls">Using rosls</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Tab_Completion">Tab Completion</a></li></ol></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Review">Review</a></li></ol></li></ol></div><p class="line874"> <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-2"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-3"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Prerequisites">Prerequisites</h2>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-4"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-5"></span><p class="line874">For this tutorial we will inspect a package in ros-tutorials, please install it using <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-6"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-7"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-8"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-1"></span>$ sudo apt-get install ros-&lt;distro&gt;-ros-tutorials</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-9"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-10"></span><p class="line862">Replace '&lt;distro&gt;' (including the '&lt;&gt;') with the name of your ROS distribution (e.g. hydro, groovy, electric, fuerte etc.) <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-11"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-12"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Quick_Overview_of_Filesystem_Concepts">Quick Overview of Filesystem Concepts</h2>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-13"></span><ul><li><p class="line891"><a href="https://wiki.ros.org/Packages">Packages</a>: Packages are the lowest level of ROS software organization. They can contain anything: libraries, tools, executables, etc. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-14"></span></li><li><p class="line891"><a href="https://wiki.ros.org/Manifest">Manifest</a>: A manifest is a description of a <em>package</em>. Its most important role is to define dependencies between <em>packages</em>. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-15"></span></li><li><p class="line891"><a href="https://wiki.ros.org/Stacks">Stacks</a>: Stacks are collections of <em>package</em>s that form a higher-level library. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-16"></span></li><li><p class="line891"><a href="https://wiki.ros.org/Stack%20Manifest">Stack Manifest</a>: These are just like normal <em>manifests</em>, but for <em>stacks</em>. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-17"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-18"></span></li></ul><p class="line862">When you look at the filesystem, it's easy to tell <em>packages</em> and <em>stacks</em> apart: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-19"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-20"></span><ul><li>A package is a directory with a manifest.xml file. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-21"></span></li><li>A stack is a directory with a stack.xml file. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-22"></span></li></ul><p class="line867"><br>
+ <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-23"></span><img alt="filesystem_layout.png" class="attachment" src="https://wiki.ros.org/ROS/Tutorials/rosbuild/NavigatingTheFilesystem?action=AttachFile&amp;do=get&amp;target=filesystem_layout.png" title="filesystem_layout.png" /> <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-24"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-25"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Filesystem_Tools">Filesystem Tools</h2>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-26"></span><p class="line862">Code is spread across many ROS packages and stacks. Navigating with command-line tools such as <tt class="backtick">ls</tt> and <tt class="backtick">cd</tt> can be very tedious which is why ROS provides tools to help you. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-27"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-28"></span><p class="line867">
+<h3 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Using_rospack_and_rosstack">Using rospack and rosstack</h3>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-29"></span><p class="line867"><a href="https://wiki.ros.org/rospack">rospack</a> and <a href="https://wiki.ros.org/rosstack">rosstack</a> allow you to get information about packages and stacks. In this tutorial, we are only going to cover the <tt class="backtick">find</tt> option, which returns the path to package or stack. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-30"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-31"></span><p class="line874">Usage: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-32"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-33"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-34"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-35"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-2"></span>$ rospack find [package_name]
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-2-1"></span>$ rosstack find [stack_name]</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-36"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-37"></span><p class="line874">Example: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-38"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-39"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-40"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-3"></span>$ rospack find roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-41"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-42"></span><p class="line874">Would return: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-43"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-44"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-45"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-4"></span>YOUR_INSTALL_PATH/share/roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-46"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-47"></span></li></ul><p class="line862">If, for example, you have used the <a href="https://wiki.ros.org/fuerte/Installation/Ubuntu">binary install</a> of <a href="https://wiki.ros.org/fuerte">ROS Fuerte</a> on Ubuntu linux, you would see exactly: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-48"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-49"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-50"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-5"></span>/opt/ros/fuerte/share/roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-51"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-52"></span></li></ul><p class="line867">
+<h3 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Using_roscd">Using roscd</h3>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-53"></span><p class="line867"><tt class="backtick">roscd</tt> is part of the <a href="https://wiki.ros.org/rosbash">rosbash</a> suite. It allows you to change directory (<a class="http" href="http://ss64.com/bash/cd.html">cd</a>) directly to a package or a stack. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-54"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-55"></span><p class="line874">Usage: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-56"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-57"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-58"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-6"></span>$ roscd [locationname[/subdir]]</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-59"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-60"></span><p class="line874">Run this example: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-61"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-62"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-63"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-7"></span>$ roscd roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-64"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-65"></span><p class="line862">To verify that we have changed to the roscpp package directory. Now let's print the working directory using the Unix command <a class="http" href="http://ss64.com/bash/pwd.html">pwd</a>: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-66"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-67"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-68"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-8"></span>$ pwd</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-69"></span><p class="line874">You should see: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-70"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-71"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-72"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-9"></span>YOUR_INSTALL_PATH/share/roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-73"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-74"></span></li></ul><p class="line862">You can see that <tt>YOUR_INSTALL_PATH/share/roscpp</tt> is the same path that <tt>rospack&nbsp;find</tt> gave in the previous example. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-75"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-76"></span><p class="line862">Note that <tt>roscd</tt>, like other ROS tools, will <em>only</em> find ROS packages that are below the directories listed in your <tt>$ROS_PACKAGE_PATH</tt>. To see what is in your <tt>$ROS_PACKAGE_PATH</tt>, type: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-77"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-78"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-79"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-10"></span>$ echo $ROS_PACKAGE_PATH</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-80"></span><p class="line862">If you have not modified your <tt>$ROS_PACKAGE_PATH</tt>, you should see: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-81"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-82"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-83"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-11"></span>YOUR_INSTALL_PATH/share:YOUR_INSTALL_PATH/stacks</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-84"></span></li></ul><p class="line862">Similarly to other environment paths, you can add additional directories to your <tt>$ROS_PACKAGE_PATH</tt>, with each path separated by a colon ':' <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-85"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-86"></span><p class="line867">
+<h4 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Subdirectories">Subdirectories</h4>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-87"></span><p class="line867"><tt>roscd</tt> can also move to a subdirectory of a package or stack. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-88"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-89"></span><p class="line874">Try: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-90"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-91"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-92"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-93"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-12"></span>$ roscd roscpp/cmake
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-2-2"></span>$ pwd</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-94"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-95"></span><p class="line874">You should see: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-96"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-97"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-98"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-13"></span>YOUR_INSTALL_PATH/share/roscpp/cmake</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-99"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-100"></span></li></ul><p class="line867">
+<h3 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Special_cases_for_roscd">Special cases for roscd</h3>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-101"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-102"></span><p class="line862">There are a few special places you can tell <tt>roscd</tt> to go, that are not a <tt>package</tt> or <tt>stack</tt>. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-103"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-104"></span><p class="line867">
+<h4 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.roscd_with_no_arguments">roscd with no arguments</h4>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-105"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-106"></span><p class="line867"><tt class="backtick">roscd</tt> without an argument will take you to <tt>$ROS_WORKSPACE</tt>. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-107"></span>Try: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-108"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-109"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-110"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-111"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-14"></span>$ roscd
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-2-3"></span>$ pwd</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-112"></span><p class="line874">You should see: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-113"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-114"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-115"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-15"></span> /home/user/fuerte_workspace</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-116"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-117"></span></li></ul><p class="line874">Note: Prior to Fuerte, roscd would take you to $ROS_ROOT. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-118"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-119"></span><p class="line867">
+<h4 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.roscd_log">roscd log</h4>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-120"></span><p class="line867"><tt>roscd&nbsp;log</tt> will take you to the folder where ROS stores log files. Note that if you have not run any ROS programs yet, this will yield an error saying that it does not yet exist. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-121"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-122"></span><p class="line874">If you have run some ROS program before, try: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-123"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-124"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-125"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-16"></span>$ roscd log</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-126"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-127"></span><p class="line867">
+<h3 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Using_rosls">Using rosls</h3>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-128"></span><p class="line867"><tt class="backtick">rosls</tt> is part of the <a href="https://wiki.ros.org/rosbash">rosbash</a> suite. It allows you to <a class="http" href="http://ss64.com/bash/ls.html">ls</a> directly in a package, stack, or common location by name rather than by package path. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-129"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-130"></span><p class="line874">Usage: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-131"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-132"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-133"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-17"></span>$ rosls [locationname[/subdir]]</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-134"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-135"></span><p class="line874">Example: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-136"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-137"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-138"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-18"></span>$ rosls roscpp_tutorials</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-139"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-140"></span><p class="line874">Would return: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-141"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-142"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-143"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-19"></span>bin  cmake  manifest.xml  srv</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-144"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-145"></span></li></ul><p class="line867">
+<h3 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Tab_Completion">Tab Completion</h3>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-146"></span><p class="line862">It can get tedious to type out an entire package name.  In the previous example, <tt>roscpp_tutorials</tt> is a fairly long name.  Luckily, some ROS tools support <a class="http" href="http://en.wikipedia.org/wiki/Command_line_completion">TAB completion</a>. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-147"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-148"></span><p class="line874">Start by typing: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-149"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-150"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-151"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-20"></span>$ roscd roscpp_tut&lt;&lt;&lt; now push the TAB key &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-152"></span><p class="line862">After pushing the <strong>TAB</strong> key, the command line should fill out the rest. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-153"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-154"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-155"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-21"></span>$ roscd roscpp_tutorials/</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-156"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-157"></span></li></ul><p class="line862">This works because <tt>roscpp_tutorials</tt> is currently the only ROS package that starts with <tt>roscpp_tut</tt>. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-158"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-159"></span><p class="line874">Now try typing: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-160"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-161"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-162"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-22"></span>$ roscd tur&lt;&lt;&lt; now push the TAB key &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-163"></span><p class="line862">After pushing the <strong>TAB</strong> key, the command line should fill out as much as possible: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-164"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-165"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-166"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-23"></span>$ roscd turtle</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-167"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-168"></span></li></ul><p class="line862">However, in this case there are multiple packages that begin with <tt>turtle</tt>. Try typing <strong>TAB</strong> another time.  This should display all the ROS packages that begin with <tt>turtle</tt> <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-169"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-170"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-171"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-24"></span>  turtle_actionlib/  turtlesim/         turtle_tf/</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-172"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-173"></span></li></ul><p class="line874">On the command line you should still have <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-174"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-175"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-176"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-25"></span>$ roscd turtle</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-177"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-178"></span></li></ul><p class="line862">Now type a <tt>s</tt> after <tt>turtle</tt> and then push <strong>TAB</strong> <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-179"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-180"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-181"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-26"></span>$ roscd turtles&lt;&lt;&lt; now push the TAB key &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-182"></span><p class="line862">Since there is only one package that start with <tt>turtles</tt>, you should see: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-183"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-184"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-185"></span><pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-1-27"></span>$ roscd turtlesim/</pre><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-186"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-187"></span></li></ul><p class="line867">
+<h2 id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.Review">Review</h2>
+<span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-188"></span><p class="line874">You may have noticed a pattern with the naming of the ROS tools: <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-189"></span><ul><li>rospack = ros + pack(age) <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-190"></span></li><li>rosstack = ros + stack <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-191"></span></li><li>roscd = ros + cd <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-192"></span></li><li>rosls = ros + ls <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-193"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-194"></span></li></ul><p class="line874">This naming pattern holds for many of the ROS tools. <span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.line-195"></span><span class="anchor" id="ROS.2FTutorials.2Frosbuild.2FNavigatingTheFilesystem.bottom"></span></div> </div><span class="anchor" id="line-32"></span><p class="line867"><span class="anchor" id="line-33"></span><span class="anchor" id="line-34"></span><div class="buildsystem catkin"><span class="anchor" id="line-1-3"></span><p class="line867"><div dir="ltr" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.content" lang="en"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.top"></span>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1"></span><p class="line867"><div class="table-of-contents"><p class="table-of-contents-heading">Contents<ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Prerequisites">Prerequisites</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Quick_Overview_of_Filesystem_Concepts">Quick Overview of Filesystem Concepts</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Filesystem_Tools">Filesystem Tools</a><ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Using_rospack">Using rospack</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Using_roscd">Using roscd</a><ol><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Subdirectories">Subdirectories</a></li></ol></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.roscd_log">roscd log</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Using_rosls">Using rosls</a></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Tab_Completion">Tab Completion</a></li></ol></li><li>
+<a href="NavigatingTheFilesystem.html#ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Review">Review</a></li></ol></li></ol></div><p class="line874"> <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-2"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-3"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Prerequisites">Prerequisites</h2>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-4"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-5"></span><p class="line874">For this tutorial we will inspect a package in ros-tutorials, please install it using <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-6"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-7"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-8"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-1"></span>$ sudo apt-get install ros-&lt;distro&gt;-ros-tutorials</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-9"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-10"></span><p class="line862">Replace '&lt;distro&gt;' (including the '&lt;&gt;') with the name of your <a href="https://wiki.ros.org/Distributions">ROS distribution</a> (e.g. indigo, kinetic, lunar etc.) <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-11"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-12"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Quick_Overview_of_Filesystem_Concepts">Quick Overview of Filesystem Concepts</h2>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-13"></span><ul><li><p class="line891"><strong>Packages:</strong> Packages are the software organization unit of ROS code. Each package can contain libraries, executables, scripts, or other artifacts. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-14"></span></li><li><p class="line891"><strong>Manifests (<a href="https://wiki.ros.org/catkin/package.xml">package.xml</a>):</strong> A manifest is a description of a <em>package</em>. It serves to define dependencies between <em>packages</em> and to capture meta information about the <em>package</em> like version, maintainer, license, etc... <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-15"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-16"></span></li></ul><p class="line867"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-17"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-18"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-19"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-20"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-21"></span><div class="blue solid"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-2"></span><p class="line867">
+
+
+<a href="NavigatingTheFilesystem.html" onClick="seeSaw({toggle:['section'], show:[], hide:[]},0,true);return false;">
+<span class="seesaw section  showpart" style="display:inline">Show</span>
+<span class="seesaw section  hidepart" style="display:none">Hide</span>
+</a>
+
+
+
+
+<tt>&nbsp;&nbsp;</tt>
+
+
+<a href="NavigatingTheFilesystem.html" onClick="seeSaw({toggle:['stacks'], show:[], hide:[]},0,true);return false;">
+<span class="seesaw stacks  showpart" style="display:inline">Note about stacks</span>
+<span class="seesaw stacks  hidepart" style="display:none">Note about stacks</span>
+</a>
+
+
+
+
+ <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-2-1"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-3-1"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-4-1"></span><div class="seesaw stacks section"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-3"></span><p class="line867"><strong>Note:</strong> <a href="https://wiki.ros.org/rosbuild">rosbuild</a> users might be wondering where stacks went. The concept of stacks was removed with catkin to simplify the growing code base and to support better distribution of packages. In <a href="https://wiki.ros.org/catkin">catkin</a> you can define <a href="https://wiki.ros.org/catkin/migrating_from_rosbuild#Metapackages_and_the_Elimination_of_Stacks">metapackages</a> to collect similar packages and multiple packages can reside in a single VCS repository. Those two features replace the functionality of stacks. </div></div><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-22"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-23"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Filesystem_Tools">Filesystem Tools</h2>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-24"></span><p class="line862">Code is spread across many ROS packages. Navigating with command-line tools such as <tt class="backtick">ls</tt> and <tt class="backtick">cd</tt> can be very tedious which is why ROS provides tools to help you. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-25"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-26"></span><p class="line867">
+<h3 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Using_rospack">Using rospack</h3>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-27"></span><p class="line867"><a href="https://wiki.ros.org/rospack">rospack</a> allows you to get information about packages. In this tutorial, we are only going to cover the <tt class="backtick">find</tt> option, which returns the path to package. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-28"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-29"></span><p class="line874">Usage: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-30"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-31"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-32"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-4"></span>$ rospack find [package_name]</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-33"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-34"></span><p class="line874">Example: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-35"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-36"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-37"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-5"></span>$ rospack find roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-38"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-39"></span><p class="line874">would return: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-40"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-41"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-42"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-6"></span>YOUR_INSTALL_PATH/share/roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-43"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-44"></span></li></ul><p class="line862">If you installed ROS Kinetic from <tt class="backtick">apt</tt> on Ubuntu Linux you would see exactly: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-45"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-46"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-47"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-7"></span>/opt/ros/kinetic/share/roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-48"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-49"></span></li></ul><p class="line867">
+<h3 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Using_roscd">Using roscd</h3>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-50"></span><p class="line867"><a href="https://wiki.ros.org/rosbash#roscd">roscd</a> is part of the <a href="https://wiki.ros.org/rosbash">rosbash</a> suite. It allows you to change directory (<a class="http" href="http://ss64.com/bash/cd.html">cd</a>) directly to a package or a stack. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-51"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-52"></span><p class="line874">Usage: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-53"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-54"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-55"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-8"></span>$ roscd &lt;package-or-stack&gt;[/subdir]</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-56"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-57"></span><p class="line874">To verify that we have changed to the roscpp package directory, run this example: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-58"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-59"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-60"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-9"></span>$ roscd roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-61"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-62"></span><p class="line862">Now let's print the working directory using the Unix command <a class="http" href="http://ss64.com/bash/pwd.html">pwd</a>: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-63"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-64"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-65"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-10"></span>$ pwd</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-66"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-67"></span><p class="line874">You should see: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-68"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-69"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-70"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-11"></span>YOUR_INSTALL_PATH/share/roscpp</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-71"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-72"></span></li></ul><p class="line862">You can see that <tt class="backtick">YOUR_INSTALL_PATH/share/roscpp</tt> is the same path that <tt class="backtick">rospack&nbsp;find</tt> gave in the previous example. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-73"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-74"></span><p class="line862">Note that <a href="https://wiki.ros.org/roscd">roscd</a>, like other ROS tools, will <em>only</em> find ROS packages that are within the directories listed in your <a href="https://wiki.ros.org/ROS/EnvironmentVariables#ROS_PACKAGE_PATH">ROS_PACKAGE_PATH</a>. To see what is in your <a href="https://wiki.ros.org/ROS/EnvironmentVariables#ROS_PACKAGE_PATH">ROS_PACKAGE_PATH</a>, type: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-75"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-76"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-77"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-12"></span>$ echo $ROS_PACKAGE_PATH</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-78"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-79"></span><p class="line862">Your <a href="https://wiki.ros.org/ROS/EnvironmentVariables#ROS_PACKAGE_PATH">ROS_PACKAGE_PATH</a> should contain a list of directories where you have ROS packages separated by colons. A typical <a href="https://wiki.ros.org/ROS/EnvironmentVariables#ROS_PACKAGE_PATH">ROS_PACKAGE_PATH</a> might look like this: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-80"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-81"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-82"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-83"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-13"></span>/opt/ros/kinetic/base/install/share</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-84"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-85"></span></li></ul><p class="line862">Similarly to other environment paths, you can add additional directories to your <a href="https://wiki.ros.org/ROS/EnvironmentVariables#ROS_PACKAGE_PATH">ROS_PACKAGE_PATH</a>, with each path separated by a colon ':'. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-86"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-87"></span><p class="line867">
+<h4 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Subdirectories">Subdirectories</h4>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-88"></span><p class="line867"><a href="https://wiki.ros.org/rosbash#roscd">roscd</a> can also move to a subdirectory of a package or stack. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-89"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-90"></span><p class="line874">Try: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-91"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-92"></span><p class="line867"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-93"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-94"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-95"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-14"></span>$ roscd roscpp/cmake
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-2-2"></span>$ pwd</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-96"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-97"></span><p class="line874">You should see: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-98"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-99"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-100"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-15"></span>YOUR_INSTALL_PATH/share/roscpp/cmake</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-101"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-102"></span></li></ul><p class="line867">
+<h3 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.roscd_log">roscd log</h3>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-103"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-104"></span><p class="line867"><tt class="backtick">roscd&nbsp;log</tt> will take you to the folder where ROS stores log files. Note that if you have not run any ROS programs yet, this will yield an error saying that it does not yet exist. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-105"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-106"></span><p class="line874">If you have run some ROS program before, try: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-107"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-108"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-109"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-16"></span>$ roscd log</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-110"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-111"></span><p class="line867">
+<h3 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Using_rosls">Using rosls</h3>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-112"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-113"></span><p class="line867"><a href="https://wiki.ros.org/rosbash#rosls">rosls</a> is part of the <a href="https://wiki.ros.org/rosbash">rosbash</a> suite. It allows you to <a class="http" href="http://ss64.com/bash/ls.html">ls</a> directly in a package by name rather than by absolute path. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-114"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-115"></span><p class="line874">Usage: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-116"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-117"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-118"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-17"></span>$ rosls &lt;package-or-stack&gt;[/subdir]</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-119"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-120"></span><p class="line874">Example: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-121"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-122"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-123"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-18"></span>$ rosls roscpp_tutorials</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-124"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-125"></span><p class="line874">would return: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-126"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-127"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-128"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-19"></span>cmake launch package.xml  srv</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-129"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-130"></span></li></ul><p class="line867">
+<h3 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Tab_Completion">Tab Completion</h3>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-131"></span><p class="line862">It can get tedious to type out an entire package name.  In the previous example, <tt class="backtick">roscpp_tutorials</tt> is a fairly long name.  Luckily, some ROS tools support <a class="http" href="http://en.wikipedia.org/wiki/Command_line_completion">TAB completion</a>. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-132"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-133"></span><p class="line874">Start by typing: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-134"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-135"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-136"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-20"></span>$ roscd roscpp_tut&lt;&lt;&lt; now push the TAB key &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-137"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-138"></span><p class="line862">After pushing the <strong>TAB</strong> key, the command line should fill out the rest: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-139"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-140"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-141"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-21"></span>$ roscd roscpp_tutorials/</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-142"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-143"></span><p class="line862">This works because <tt class="backtick">roscpp_tutorials</tt> is currently the only ROS package that starts with <tt class="backtick">roscpp_tut</tt>. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-144"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-145"></span><p class="line874">Now try typing: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-146"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-147"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-148"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-22"></span>$ roscd tur&lt;&lt;&lt; now push the TAB key &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-149"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-150"></span><p class="line862">After pushing the <strong>TAB</strong> key, the command line should fill out as much as possible: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-151"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-152"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-153"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-23"></span>$ roscd turtle</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-154"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-155"></span><p class="line862">However, in this case there are multiple packages that begin with <tt class="backtick">turtle</tt>. Try typing <strong>TAB</strong> another time.  This should display all the ROS packages that begin with <tt class="backtick">turtle</tt>: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-156"></span><ul><li style="list-style-type:none"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-157"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-158"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-24"></span>turtle_actionlib/  turtlesim/         turtle_tf/</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-159"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-160"></span></li></ul><p class="line874">On the command line you should still have: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-161"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-162"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-163"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-25"></span>$ roscd turtle</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-164"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-165"></span><p class="line862">Now type an <tt class="backtick">s</tt> after <tt class="backtick">turtle</tt> and then push <strong>TAB</strong>: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-166"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-167"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-168"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-26"></span>$ roscd turtles&lt;&lt;&lt; now push the TAB key &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-169"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-170"></span><p class="line862">Since there is only one package that starts with <tt class="backtick">turtles</tt>, you should see: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-171"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-172"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-173"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-27"></span>$ roscd turtlesim/</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-174"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-175"></span><p class="line874">If you want to see a list of all currently installed packages, you can use tab completion for that as well: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-176"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-177"></span><p class="line867"><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-178"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-179"></span><pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-1-28"></span>$ rosls &lt;&lt;&lt; now push the TAB key twice &gt;&gt;&gt;</pre><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-180"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-181"></span><p class="line867">
+<h2 id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.Review">Review</h2>
+<span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-182"></span><p class="line874">You may have noticed a pattern with the naming of the ROS tools: <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-183"></span><ul><li>rospack = ros + pack(age) <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-184"></span></li><li>roscd = ros + cd <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-185"></span></li><li>rosls = ros + ls <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-186"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-187"></span></li></ul><p class="line874">This naming pattern holds for many of the ROS tools. <span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.line-188"></span><span class="anchor" id="ROS.2FTutorials.2Fcatkin.2FNavigatingTheFilesystem.bottom"></span></div> </div><span class="anchor" id="line-35"></span><p class="line862">Now that you can get around in ROS, let's <a class="http" href="http://wiki.ros.org/ROS/Tutorials/CreatingPackage">create a package</a>. <span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><p class="line867"><span class="anchor" id="line-38"></span><p class="line867"><span class="anchor" id="line-39"></span><p class="line867"><span class="anchor" id="line-40"></span><span class="anchor" id="bottom"></span></div></div>
+<div id="pagebottom"></div>
+</div>
+
+<p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: ROS/Tutorials/NavigatingTheFilesystem  (last edited 2020-09-21 17:34:03 by <span title="Himanshu @ abts-north-dynamic-171.213.177.122.airtelbroadband.in[122.177.213.171]"><a class="nonexistent" href="https://wiki.ros.org/Himanshu" title="Himanshu @ abts-north-dynamic-171.213.177.122.airtelbroadband.in[122.177.213.171]">Himanshu</a></span>)</p>
+
+
+
+
+<div style="margin-top: 9px;" class="footer">
+Except where otherwise noted, the ROS wiki is licensed under the <br /><a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>
+<hr style="margin-top: 10px;">
+<div class="row">
+  <div class="col-md-4 col-md-offset-4">
+<a href="https://www.openrobotics.org/"><img style="margin-top: -1px;" src="https://wiki.ros.org/custom/images/brought_by_horiz.png"></p></a>
+  </div>
+</div>
+</div>
+
+  </div></div> <!-- /#dpage-inner, /#dpage -->
+
+
+</body>
+</html>
+

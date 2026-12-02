@@ -1,0 +1,45 @@
+{
+  "name": "ROS1 Noetic Lab",
+  "build": { "dockerfile": "Dockerfile" },
+  "workspaceFolder": "/workspaces/lab_exam",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/lab_exam,type=bind",
+  "remoteUser": "ros",
+  "updateRemoteUserUID": true,
+
+  // Let the container draw GUI windows (rviz, gazebo, turtlesim, rqt) on the host X server / XWayland
+  "initializeCommand": "xhost +local: >/dev/null 2>&1 || true",
+  "runArgs": [
+    "--network=host",
+    "--ipc=host",
+    "--device=/dev/dri"
+  ],
+  "mounts": [
+    "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind"
+  ],
+  "containerEnv": {
+    "DISPLAY": "${localEnv:DISPLAY}",
+    "QT_X11_NO_MITSHM": "1"
+  },
+
+  "postCreateCommand": "bash -c 'source /opt/ros/noetic/setup.bash && cd catkin_ws && catkin_make'",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-python.python",
+        "ms-iot.vscode-ros",
+        "redhat.vscode-xml"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "python.analysis.extraPaths": ["/opt/ros/noetic/lib/python3/dist-packages"],
+        "C_Cpp.default.includePath": [
+          "/opt/ros/noetic/include/**",
+          "/workspaces/lab_exam/catkin_ws/devel/include/**",
+          "/workspaces/lab_exam/catkin_ws/src/**"
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,379 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=Edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<meta name="google-site-verification" content="CjkdY6BqKWAVmQ78_iSq6J7ZZ9AoL7-CjFVBYGg9FU4" />
+<link rel="shortcut icon" href="https://wiki.ros.org/custom/favicon.ico" type="image/ico" />
+<link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.3/css/bootstrap.min.css" />
+<script src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+<script src="https://netdna.bootstrapcdn.com/bootstrap/3.1.1/js/bootstrap.min.js"></script>
+<script type="text/javascript" src="https://wiki.ros.org/custom/js/sorttable.js"></script>
+<script type="text/javascript" src="https://wiki.ros.org/custom/libraries/jquery.min.js"></script>                         
+<script type="text/javascript" src="https://wiki.ros.org/custom/js/seesaw.js"></script> 
+<script type="text/javascript" src="https://wiki.ros.org/custom/js/rosversion.js"></script> 
+<!--script type="text/javascript" src="/custom/libraries/RGraph.common.core.js" ></script Used for metrics only, should be conditional, not at the top-->
+<!--script type="text/javascript" src="/custom/libraries/RGraph.bar.js" ></script same as above -->
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-17821189-2']);
+  _gaq.push(['_setDomainName', 'wiki.ros.org']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+<meta http-equiv="Content-Type" content="text/html;charset=utf-8">
+<meta name="robots" content="index,nofollow">
+
+<title>ROS/Tutorials/UnderstandingServicesParams - ROS Wiki</title>
+<script type="text/javascript" src="https://wiki.ros.org/moin_static197/common/js/common.js"></script>
+
+<script type="text/javascript">
+<!--
+var search_hint = "Search";
+//-->
+</script>
+
+
+<link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="https://wiki.ros.org/moin_static197/rostheme/css/common.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="screen" href="https://wiki.ros.org/moin_static197/rostheme/css/screen.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="print" href="https://wiki.ros.org/moin_static197/rostheme/css/print.css">
+<link rel="stylesheet" type="text/css" charset="utf-8" media="projection" href="https://wiki.ros.org/moin_static197/rostheme/css/projection.css">
+
+<!-- css only for MS IE6/IE7 browsers -->
+<!--[if lt IE 8]>
+   <link rel="stylesheet" type="text/css" charset="utf-8" media="all" href="/moin_static197/rostheme/css/msie.css">
+<![endif]-->
+
+
+
+
+<link rel="canonical" href="UnderstandingServicesParams.html" />
+
+<link rel="Start" href="https://wiki.ros.org/Documentation">
+<link rel="Alternate" title="Wiki Markup" href="https://wiki.ros.org/action/raw/ROS/Tutorials/UnderstandingServicesParams?action=raw">
+<link rel="Alternate" media="print" title="Print View" href="https://wiki.ros.org/action/print/ROS/Tutorials/UnderstandingServicesParams?action=print">
+<link rel="Up" href="https://wiki.ros.org/ROS/Tutorials">
+<link rel="Appendix" title="turtle(param).png" href="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=view&amp;target=turtle%28param%29.png">
+<link rel="Appendix" title="turtle(rosparam).png" href="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=view&amp;target=turtle%28rosparam%29.png">
+<link rel="Appendix" title="turtle(service).png" href="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=view&amp;target=turtle%28service%29.png">
+<link rel="Appendix" title="turtlesim.png" href="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=view&amp;target=turtlesim.png">
+<link rel="Search" href="https://wiki.ros.org/FindPage">
+<link rel="Index" href="https://wiki.ros.org/TitleIndex">
+<link rel="Glossary" href="https://wiki.ros.org/WordIndex">
+<link rel="Help" href="https://wiki.ros.org/HelpOnFormatting">
+</head>
+
+<body  lang="en" dir="ltr">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-EVD5Z6G6NH"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-EVD5Z6G6NH');
+</script>
+
+<script type="text/javascript">
+<!--// Initialize search form
+var f = document.getElementById('searchform');
+if(f) f.getElementsByTagName('label')[0].style.display = 'none';
+var e = document.getElementById('searchinput');
+if(e) {
+  searchChange(e);
+  searchBlur(e);
+}
+
+function handleSubmit() {
+  var f = document.getElementById('searchform');
+  var t = document.getElementById('searchinput');
+  var r = document.getElementById('real_searchinput');
+
+  //alert("handleSubmit "+ t.value);
+  if(t.value.match(/review/)) {
+    r.value = t.value;
+  } else {
+    //r.value = t.value + " -PackageReviewCategory -StackReviewCategory -M3Review -DocReview -ApiReview -HelpOn -BadContent -LocalSpellingWords";
+    r.value = t.value + " -PackageReviewCategory -StackReviewCategory -DocReview -ApiReview";
+  }
+  //return validate(f);
+}
+//-->
+</script>
+
+<div id="dpage">
+  <div id="dpage-inner">
+    <div id="header"><div id="topnav">
+
+<!-- Alert box -->
+<!-- To enable/disable the alert box, uncomment/comment the block below and update the content below the button. -->
+    <div class="alert alert-info alert-dismissable" style="text-align: center;">
+
+<script>
+jQuery(function( $ ){
+    alert_box_name = 'roswiki_eol_alert'
+    state = localStorage.getItem(alert_box_name);
+    if (!state) {
+      localStorage.setItem(alert_box_name, 'open');
+    }
+    state = localStorage.getItem(alert_box_name);
+    if (state == 'closed') {
+        $( '#topnav .alert' ).hide();
+    }
+    $( '.close' ).click(function () {
+	console.log('in .close.click');
+        localStorage.setItem(alert_box_name, 'closed');
+        $( '#topnav .alert' ).hide();
+  });
+});
+</script>
+      <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
+      The last ROS 1 release Noetic will go end of life on <a href="https://www.ros.org/blog/noetic-eol/">May 31st</a> with that the ROS Wiki (this website) will also be EOL and transition to being an archive.
+    <strong>Maintainers:</strong>Please migrate any wiki content into your package's README.md file.
+    If you need more help on migrating code please see this <a href="https://docs.ros.org/en/rolling/How-To-Guides/Migrating-from-ROS1.html">migration guide</a>.
+    Or watch Shane&#39;s <a href="https://vimeo.com/1026038503?share=copy#t=392.022">Lightning Talk from ROSCon 2024</a>.
+    </div>
+
+<!-- End Alert box -->
+
+      <table id="topnav-table">
+        <tr>
+          <td width="300" valign="top"><a href="https://wiki.ros.org/"><img border="0" src="https://wiki.ros.org/custom/images/ros_org.png" alt="ros.org" width="238" height="51"/></a></td>
+          <td width="500" valign="middle">
+            <a href="http://www.ros.org/about-ros">About</a>
+            |
+            <a href="https://wiki.ros.org/Support">Support</a>
+            |
+            <a href="http://discourse.ros.org/">Discussion Forum</a>
+            |
+            <a href="http://index.ros.org/">Index</a>
+            |
+            <a href="http://status.ros.org/">Service Status</a>
+            |
+            <a href="https://robotics.stackexchange.com/questions/tagged/ros">ros @ Robotics Stack Exchange</a>
+          </td>
+
+      </tr>
+      <tr>
+        <td colspan="3" height="53" width="1024"><nobr><img src="https://wiki.ros.org/custom/images/menu_left.png" width="17" height="53" alt=""/><a href="https://wiki.ros.org/"><img
+        border="0" src="https://wiki.ros.org/custom/images/menu_documentation.png" width="237" height="53" alt="Documentation" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_spacer.png" width="69" height="53" /><a href="https://index.ros.org/?search_packages=true"><img border="0"
+        src="https://wiki.ros.org/custom/images/menu_browse_software.png" width="268" height="53" alt="Browse Software" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_spacer.png" width="69" height="53" /><a href="https://discourse.ros.org/c/general"><img border="0"
+        src="https://wiki.ros.org/custom/images/menu_news.png" width="84" height="53" alt="News" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_spacer.png" width="69" height="53" /><a href="https://wiki.ros.org/ROS/Installation"><img border="0"
+        src="https://wiki.ros.org/custom/images/menu_download.png" width="151" height="53" alt="Download" /></a><img
+        src="https://wiki.ros.org/custom/images/menu_right.png" width="60" height="53" /></nobr></td>
+
+      </tr>
+    </table> <!-- topnav-table -->
+
+    </div> <!-- /#topav -->
+  </div> <!-- /#header -->
+
+
+<div id="header2">
+
+<ul id="pagelocation">
+<li><a href="https://wiki.ros.org/ROS">ROS</a></li><li><a href="https://wiki.ros.org/ROS/Tutorials">Tutorials</a></li><li><a href="UnderstandingServicesParams.html">UnderstandingServicesParams</a></li>
+</ul>
+
+<div id="locationline">
+</div>
+</div>
+
+<div id="sidebar">
+<h4>ROS 2 Documentation</h4><p>The ROS Wiki is for ROS 1. Are you using ROS 2 (<a href="http://docs.ros.org/en/humble/">Humble</a>, <a href="http://docs.ros.org/en/iron/">Iron</a>, or <a href="http://docs.ros.org/en/rolling/">Rolling</a>)? <br><a href="http://docs.ros.org">Check out the ROS 2 Project Documentation</a><br>Package specific documentation can be found on <a href="https://index.ros.org">index.ros.org</a></p>
+<div class="sidepanel">
+<h1>Wiki</h1>
+
+<ul id="navibar">
+<li class="wikilink"><a href="https://wiki.ros.org/Distributions">Distributions</a></li><li class="wikilink"><a href="https://wiki.ros.org/ROS/Installation">ROS/Installation</a></li><li class="wikilink"><a href="https://wiki.ros.org/ROS/Tutorials">ROS/Tutorials</a></li><li class="wikilink"><a href="https://wiki.ros.org/RecentChanges">RecentChanges</a></li><li class="current"><a href="UnderstandingServicesParams.html">Understandi...vicesParams</a></li>
+</ul>
+
+</div>
+<div class="sidepanel">
+<h1>Page</h1>
+<ul class="editbar"><li><span class="disabled">Immutable Page</span></li><li class="toggleCommentsButton" style="display:none;"><a href="UnderstandingServicesParams.html#" class="nbcomment" onClick="toggleComments();return false;">Comments</a></li><li><a class="nbinfo" href="https://wiki.ros.org/action/info/ROS/Tutorials/UnderstandingServicesParams?action=info" rel="nofollow">Info</a></li><li><a class="nbattachments" href="https://wiki.ros.org/action/AttachFile/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile" rel="nofollow">Attachments</a></li><li>
+<form class="actionsmenu" method="GET" action="UnderstandingServicesParams.html">
+<div>
+    <label>More Actions:</label>
+    <select name="action"
+        onchange="if ((this.selectedIndex != 0) &&
+                      (this.options[this.selectedIndex].disabled == false)) {
+                this.form.submit();
+            }
+            this.selectedIndex = 0;">
+        <option value="raw">Raw Text</option>
+<option value="print">Print View</option>
+<option value="RenderAsDocbook">Render as Docbook</option>
+<option value="show" disabled class="disabled">Delete Cache</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="SpellCheck">Check Spelling</option>
+<option value="LikePages">Like Pages</option>
+<option value="LocalSiteMap">Local Site Map</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="RenamePage" disabled class="disabled">Rename Page</option>
+<option value="CopyPage">Copy Page</option>
+<option value="DeletePage" disabled class="disabled">Delete Page</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="MyPages">My Pages</option>
+<option value="show" disabled class="disabled">Subscribe User</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="show" disabled class="disabled">Remove Spam</option>
+<option value="show" disabled class="disabled">Revert to this revision</option>
+<option value="PackagePages">Package Pages</option>
+<option value="SyncPages">Sync Pages</option>
+<option value="show" disabled class="disabled">------------------------</option>
+<option value="CreatePdfDocument">CreatePdfDocument</option>
+<option value="Load">Load</option>
+<option value="RawFile">RawFile</option>
+<option value="Save">Save</option>
+<option value="SlideShow">SlideShow</option>
+    </select>
+    <input type="submit" value="Do">
+    
+</div>
+<script type="text/javascript">
+<!--// Init menu
+actionsMenuInit('More Actions:');
+//-->
+</script>
+</form>
+</li></ul>
+
+</div>
+<div class="sidepanel">
+<h1>User</h1>
+<ul id="username"><li><a href="https://wiki.ros.org/action/login/ROS/Tutorials/UnderstandingServicesParams?action=login" id="login" rel="nofollow">Login</a></li></ul>
+</div>
+</div>
+
+<div id="page" lang="en" dir="ltr">
+
+<div dir="ltr" id="content" lang="en"><span class="anchor" id="top"></span>
+<span class="anchor" id="line-1"></span><span class="anchor" id="line-2"></span><span class="anchor" id="line-3"></span><span class="anchor" id="line-4"></span><span class="anchor" id="line-5"></span><span class="anchor" id="line-6"></span><span class="anchor" id="line-7"></span><span class="anchor" id="line-8"></span><span class="anchor" id="line-9"></span><span class="anchor" id="line-10"></span><span class="anchor" id="line-11"></span><span class="anchor" id="line-12"></span><span class="anchor" id="line-13"></span><span class="anchor" id="line-14"></span><span class="anchor" id="line-15"></span><span class="anchor" id="line-16"></span><span class="anchor" id="line-17"></span><span class="anchor" id="line-18"></span><span class="anchor" id="line-19"></span><p class="line867"><span class="anchor" id="line-1-1"></span><span class="anchor" id="line-2-1"></span><div><table><tbody><tr>  <td style="background-color: #cce0ff"><strong>Note:</strong> This tutorial assumes that you have completed the previous tutorials:   <a href="https://wiki.ros.org/ROS/Tutorials/UnderstandingTopics">understanding ROS topics</a>. </td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-3-1"></span><span class="anchor" id="line-4-1"></span><span class="anchor" id="line-5-1"></span><span class="anchor" id="line-6-1"></span><div><table><tbody><tr>  <td style="background-color: #bbceee"> <img alt="(!)" height="15" src="https://wiki.ros.org/moin_static197/rostheme/img/idea.png" title="(!)" width="15" /> Please ask about problems and questions regarding this tutorial on <a class="http" href="http://answers.ros.org">answers.ros.org</a>. Don't forget to include in your question the link to this page, the versions of your OS &amp; ROS, and also add appropriate tags.</td>
+</tr>
+</tbody></table></div><span class="anchor" id="line-7-1"></span><span class="anchor" id="line-8-1"></span><span class="anchor" id="line-9-1"></span>
+<h1 id="Understanding_ROS_Services_and_Parameters">Understanding ROS Services and Parameters</h1>
+<span class="anchor" id="line-10-1"></span><strong>Description:</strong> This tutorial introduces ROS services, and parameters as well as using the <a href="https://wiki.ros.org/rosservice">rosservice</a> and <a href="https://wiki.ros.org/rosparam">rosparam</a> commandline tools.<br>
+<br>
+ <span class="anchor" id="line-11-1"></span><span class="anchor" id="line-12-1"></span><span class="anchor" id="line-13-1"></span><span class="anchor" id="line-14-1"></span><strong>Tutorial Level:</strong> BEGINNER<br>
+ <br>
+ <span class="anchor" id="line-15-1"></span><span class="anchor" id="line-16-1"></span><strong>Next Tutorial:</strong>   <a href="https://wiki.ros.org/ROS/Tutorials/UsingRqtconsoleRoslaunch">Using rqt_console and roslaunch</a> <br>
+ <br>
+  <span class="anchor" id="line-17-1"></span><p class="line874"> <span class="anchor" id="line-20"></span><span class="anchor" id="line-21"></span><p class="line867"><div class="table-of-contents"><p class="table-of-contents-heading">Contents<ol><li>
+<a href="UnderstandingServicesParams.html#ROS_Services">ROS Services</a></li><li>
+<a href="UnderstandingServicesParams.html#Using_rosservice">Using rosservice</a><ol><li>
+<a href="UnderstandingServicesParams.html#rosservice_list">rosservice list</a></li><li>
+<a href="UnderstandingServicesParams.html#rosservice_type">rosservice type</a></li><li>
+<a href="UnderstandingServicesParams.html#rosservice_call">rosservice call</a></li></ol></li><li>
+<a href="UnderstandingServicesParams.html#Using_rosparam">Using rosparam</a><ol><li>
+<a href="UnderstandingServicesParams.html#rosparam_list">rosparam list</a></li><li>
+<a href="UnderstandingServicesParams.html#rosparam_set_and_rosparam_get">rosparam set and rosparam get</a></li><li>
+<a href="UnderstandingServicesParams.html#rosparam_dump_and_rosparam_load">rosparam dump and rosparam load</a></li></ol></li><li>
+<a href="UnderstandingServicesParams.html#Video_Demonstration">Video Demonstration</a></li></ol></li></ol></div><p class="line874"> <span class="anchor" id="line-22"></span><span class="anchor" id="line-23"></span><p class="line862">Assuming your <tt class="backtick">turtlesim_node</tt> is still running from the last tutorial, let's look at what services the turtlesim provides: <span class="anchor" id="line-24"></span><span class="anchor" id="line-25"></span><p class="line867">
+<h2 id="ROS_Services">ROS Services</h2>
+<span class="anchor" id="line-26"></span><p class="line862">Services are another way that nodes can communicate with each other. Services allow nodes to send a <strong>request</strong> and receive a <strong>response</strong>.  <span class="anchor" id="line-27"></span><span class="anchor" id="line-28"></span><p class="line867">
+<h2 id="Using_rosservice">Using rosservice</h2>
+<span class="anchor" id="line-29"></span><p class="line867"><tt class="backtick">rosservice</tt> can easily attach to ROS's client/service framework with services. <tt class="backtick">rosservice</tt> has many commands that can be used on services, as shown below:  <span class="anchor" id="line-30"></span><span class="anchor" id="line-31"></span><p class="line874">Usage: <span class="anchor" id="line-32"></span><span class="anchor" id="line-33"></span><span class="anchor" id="line-34"></span><span class="anchor" id="line-35"></span><span class="anchor" id="line-36"></span><span class="anchor" id="line-37"></span><span class="anchor" id="line-38"></span><pre><span class="anchor" id="line-1-2"></span>rosservice list         print information about active services
+<span class="anchor" id="line-2-2"></span>rosservice call         call the service with the provided args
+<span class="anchor" id="line-3-2"></span>rosservice type         print service type
+<span class="anchor" id="line-4-2"></span>rosservice find         find services by service type
+<span class="anchor" id="line-5-2"></span>rosservice uri          print service ROSRPC uri</pre><span class="anchor" id="line-39"></span><span class="anchor" id="line-40"></span><p class="line867">
+<h3 id="rosservice_list">rosservice list</h3>
+<span class="anchor" id="line-41"></span><span class="anchor" id="line-42"></span><p class="line867"><span class="anchor" id="line-43"></span><span class="anchor" id="line-44"></span><pre><span class="anchor" id="line-1-3"></span>$ rosservice list</pre><span class="anchor" id="line-45"></span><p class="line862">The <tt class="backtick">list</tt> command shows us that the turtlesim node provides nine services: <tt class="backtick">reset</tt>, <tt class="backtick">clear</tt>, <tt class="backtick">spawn</tt>, <tt class="backtick">kill</tt>, <tt class="backtick">turtle1/set_pen</tt>, <tt class="backtick">/turtle1/teleport_absolute</tt>, <tt class="backtick">/turtle1/teleport_relative</tt>, <tt class="backtick">turtlesim/get_loggers</tt>, and <tt class="backtick">turtlesim/set_logger_level</tt>. There are also two services related to the separate <tt class="backtick">rosout</tt> node: <tt class="backtick">/rosout/get_loggers</tt> and <tt class="backtick">/rosout/set_logger_level</tt>. <span class="anchor" id="line-46"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-47"></span><span class="anchor" id="line-48"></span><span class="anchor" id="line-49"></span><span class="anchor" id="line-50"></span><span class="anchor" id="line-51"></span><span class="anchor" id="line-52"></span><span class="anchor" id="line-53"></span><span class="anchor" id="line-54"></span><span class="anchor" id="line-55"></span><span class="anchor" id="line-56"></span><span class="anchor" id="line-57"></span><span class="anchor" id="line-58"></span><span class="anchor" id="line-59"></span><span class="anchor" id="line-60"></span><span class="anchor" id="line-61"></span><pre><span class="anchor" id="line-1-4"></span>/clear
+<span class="anchor" id="line-2-3"></span>/kill
+<span class="anchor" id="line-3-3"></span>/reset
+<span class="anchor" id="line-4-3"></span>/rosout/get_loggers
+<span class="anchor" id="line-5-3"></span>/rosout/set_logger_level
+<span class="anchor" id="line-6-2"></span>/spawn
+<span class="anchor" id="line-7-2"></span>/teleop_turtle/get_loggers
+<span class="anchor" id="line-8-2"></span>/teleop_turtle/set_logger_level
+<span class="anchor" id="line-9-2"></span>/turtle1/set_pen
+<span class="anchor" id="line-10-2"></span>/turtle1/teleport_absolute
+<span class="anchor" id="line-11-2"></span>/turtle1/teleport_relative
+<span class="anchor" id="line-12-2"></span>/turtlesim/get_loggers
+<span class="anchor" id="line-13-2"></span>/turtlesim/set_logger_level</pre><span class="anchor" id="line-62"></span><span class="anchor" id="line-63"></span></li></ul><p class="line862">Let's look more closely at the <tt class="backtick">clear</tt> service using <tt class="backtick">rosservice&nbsp;type</tt>: <span class="anchor" id="line-64"></span>
+<h3 id="rosservice_type">rosservice type</h3>
+<span class="anchor" id="line-65"></span><p class="line874">Usage: <span class="anchor" id="line-66"></span><span class="anchor" id="line-67"></span><span class="anchor" id="line-68"></span><pre><span class="anchor" id="line-1-5"></span>rosservice type [service]</pre><span class="anchor" id="line-69"></span><p class="line874">Let's find out what type the clear service is: <span class="anchor" id="line-70"></span><span class="anchor" id="line-71"></span><span class="anchor" id="line-72"></span><pre><span class="anchor" id="line-1-6"></span>$ rosservice type /clear</pre><span class="anchor" id="line-73"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-74"></span><span class="anchor" id="line-75"></span><pre><span class="anchor" id="line-1-7"></span>std_srvs/Empty</pre><span class="anchor" id="line-76"></span><span class="anchor" id="line-77"></span></li></ul><p class="line862">This service is empty, this means when the service call is made it takes no arguments (i.e. it sends no data when making a <strong>request</strong> and receives no data when receiving a <strong>response</strong>). Let's call this service using <tt class="backtick">rosservice&nbsp;call</tt>: <span class="anchor" id="line-78"></span><span class="anchor" id="line-79"></span><p class="line867">
+<h3 id="rosservice_call">rosservice call</h3>
+<span class="anchor" id="line-80"></span><p class="line874">Usage: <span class="anchor" id="line-81"></span><span class="anchor" id="line-82"></span><span class="anchor" id="line-83"></span><pre><span class="anchor" id="line-1-8"></span>rosservice call [service] [args]</pre><span class="anchor" id="line-84"></span><p class="line874">Here we'll call with no arguments because the service is of type empty: <span class="anchor" id="line-85"></span><span class="anchor" id="line-86"></span><span class="anchor" id="line-87"></span><pre><span class="anchor" id="line-1-9"></span>$ rosservice call /clear</pre><span class="anchor" id="line-88"></span><span class="anchor" id="line-89"></span><p class="line862">This does what we expect, it clears the background of the <tt class="backtick">turtlesim_node</tt>. <span class="anchor" id="line-90"></span><span class="anchor" id="line-91"></span><ul><li style="list-style-type:none"><p class="line891"><img alt="turtlesim.png" class="attachment" src="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=get&amp;target=turtlesim.png" title="turtlesim.png" /> <span class="anchor" id="line-92"></span><span class="anchor" id="line-93"></span></li></ul><p class="line874">Let's look at the case where the service has arguments by looking at the information for the service spawn: <span class="anchor" id="line-94"></span><span class="anchor" id="line-95"></span><span class="anchor" id="line-96"></span><pre><span class="anchor" id="line-1-10"></span>$ rosservice type /spawn | rossrv show</pre><span class="anchor" id="line-97"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-98"></span><span class="anchor" id="line-99"></span><span class="anchor" id="line-100"></span><span class="anchor" id="line-101"></span><span class="anchor" id="line-102"></span><span class="anchor" id="line-103"></span><span class="anchor" id="line-104"></span><pre><span class="anchor" id="line-1-11"></span>float32 x
+<span class="anchor" id="line-2-4"></span>float32 y
+<span class="anchor" id="line-3-4"></span>float32 theta
+<span class="anchor" id="line-4-4"></span>string name
+<span class="anchor" id="line-5-4"></span>---
+<span class="anchor" id="line-6-3"></span>string name</pre><span class="anchor" id="line-105"></span></li></ul><p class="line874">This service lets us spawn a new turtle at a given location and orientation. The name field is optional, so let's not give our new turtle a name and let turtlesim create one for us. <span class="anchor" id="line-106"></span><span class="anchor" id="line-107"></span><span class="anchor" id="line-108"></span><pre><span class="anchor" id="line-1-12"></span>$ rosservice call /spawn 2 2 0.2 ""</pre><span class="anchor" id="line-109"></span><p class="line874">The service call returns with the name of the newly created turtle <span class="anchor" id="line-110"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-111"></span><span class="anchor" id="line-112"></span><pre><span class="anchor" id="line-1-13"></span>name: turtle2</pre><span class="anchor" id="line-113"></span></li></ul><p class="line874">Now our turtlesim should look like this: <span class="anchor" id="line-114"></span><span class="anchor" id="line-115"></span><ul><li style="list-style-type:none"><p class="line891"><img alt="turtle(service).png" class="attachment" src="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=get&amp;target=turtle%28service%29.png" title="turtle(service).png" /> <span class="anchor" id="line-116"></span><span class="anchor" id="line-117"></span><span class="anchor" id="line-118"></span></li></ul><p class="line867">
+<h2 id="Using_rosparam">Using rosparam</h2>
+<span class="anchor" id="line-119"></span><p class="line867"><tt class="backtick">rosparam</tt> allows you to store and manipulate data on the ROS <a href="https://wiki.ros.org/Parameter%20Server">Parameter Server</a>. The Parameter Server can store integers, floats, boolean, dictionaries, and lists. rosparam uses the YAML markup language for syntax. In simple cases, YAML looks very natural: <tt class="backtick">1</tt> is an integer, <tt class="backtick">1.0</tt> is a float, <tt class="backtick">one</tt> is a string, <tt class="backtick">true</tt> is a boolean, <tt class="backtick">[1,&nbsp;2,&nbsp;3]</tt> is a list of integers, and <tt class="backtick">{a:&nbsp;b,&nbsp;c:&nbsp;d}</tt> is a dictionary. <tt class="backtick">rosparam</tt> has many commands that can be used on parameters, as shown below:  <span class="anchor" id="line-120"></span><span class="anchor" id="line-121"></span><p class="line874">Usage: <span class="anchor" id="line-122"></span><span class="anchor" id="line-123"></span><span class="anchor" id="line-124"></span><span class="anchor" id="line-125"></span><span class="anchor" id="line-126"></span><span class="anchor" id="line-127"></span><span class="anchor" id="line-128"></span><span class="anchor" id="line-129"></span><pre><span class="anchor" id="line-1-14"></span>rosparam set            set parameter
+<span class="anchor" id="line-2-5"></span>rosparam get            get parameter
+<span class="anchor" id="line-3-5"></span>rosparam load           load parameters from file
+<span class="anchor" id="line-4-5"></span>rosparam dump           dump parameters to file
+<span class="anchor" id="line-5-5"></span>rosparam delete         delete parameter
+<span class="anchor" id="line-6-4"></span>rosparam list           list parameter names</pre><span class="anchor" id="line-130"></span><span class="anchor" id="line-131"></span><p class="line874">Let's look at what parameters are currently on the param server: <span class="anchor" id="line-132"></span><span class="anchor" id="line-133"></span><p class="line867">
+<h3 id="rosparam_list">rosparam list</h3>
+<span class="anchor" id="line-134"></span><p class="line867"><span class="anchor" id="line-135"></span><span class="anchor" id="line-136"></span><pre><span class="anchor" id="line-1-15"></span>$ rosparam list</pre><span class="anchor" id="line-137"></span><p class="line874">Here we can see that the turtlesim node has three parameters on the param server for background color: <span class="anchor" id="line-138"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-139"></span><span class="anchor" id="line-140"></span><span class="anchor" id="line-141"></span><span class="anchor" id="line-142"></span><span class="anchor" id="line-143"></span><span class="anchor" id="line-144"></span><span class="anchor" id="line-145"></span><span class="anchor" id="line-146"></span><pre><span class="anchor" id="line-1-16"></span>/rosdistro
+<span class="anchor" id="line-2-6"></span>/roslaunch/uris/host_nxt__43407
+<span class="anchor" id="line-3-6"></span>/rosversion
+<span class="anchor" id="line-4-6"></span>/run_id
+<span class="anchor" id="line-5-6"></span>/turtlesim/background_b
+<span class="anchor" id="line-6-5"></span>/turtlesim/background_g
+<span class="anchor" id="line-7-3"></span>/turtlesim/background_r</pre><span class="anchor" id="line-147"></span><span class="anchor" id="line-148"></span></li></ul><p class="line862">Let's change one of the parameter values using <tt class="backtick">rosparam&nbsp;set</tt>: <span class="anchor" id="line-149"></span><span class="anchor" id="line-150"></span><p class="line867">
+<h3 id="rosparam_set_and_rosparam_get">rosparam set and rosparam get</h3>
+<span class="anchor" id="line-151"></span><p class="line874">Usage: <span class="anchor" id="line-152"></span><span class="anchor" id="line-153"></span><span class="anchor" id="line-154"></span><span class="anchor" id="line-155"></span><pre><span class="anchor" id="line-1-17"></span>rosparam set [param_name]
+<span class="anchor" id="line-2-7"></span>rosparam get [param_name]</pre><span class="anchor" id="line-156"></span><p class="line874">Here will change the red channel of the background color: <span class="anchor" id="line-157"></span><span class="anchor" id="line-158"></span><span class="anchor" id="line-159"></span><pre><span class="anchor" id="line-1-18"></span>$ rosparam set /turtlesim/background_r 150</pre><span class="anchor" id="line-160"></span><span class="anchor" id="line-161"></span><p class="line874">This changes the parameter value, now we have to call the clear service for the parameter change to take effect: <span class="anchor" id="line-162"></span><span class="anchor" id="line-163"></span><span class="anchor" id="line-164"></span><pre><span class="anchor" id="line-1-19"></span>$ rosservice call /clear</pre><span class="anchor" id="line-165"></span><span class="anchor" id="line-166"></span><p class="line874">Now our turtlesim looks like this: <span class="anchor" id="line-167"></span><span class="anchor" id="line-168"></span><ul><li style="list-style-type:none"><p class="line891"><img alt="turtle(param).png" class="attachment" src="https://wiki.ros.org/ROS/Tutorials/UnderstandingServicesParams?action=AttachFile&amp;do=get&amp;target=turtle%28param%29.png" title="turtle(param).png" /> <span class="anchor" id="line-169"></span><span class="anchor" id="line-170"></span></li></ul><p class="line874">Now let's look at the values of other parameters on the param server. Let's get the value of the green background channel: <span class="anchor" id="line-171"></span><span class="anchor" id="line-172"></span><span class="anchor" id="line-173"></span><pre><span class="anchor" id="line-1-20"></span>$ rosparam get /turtlesim/background_g </pre><span class="anchor" id="line-174"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-175"></span><span class="anchor" id="line-176"></span><pre><span class="anchor" id="line-1-21"></span>86</pre><span class="anchor" id="line-177"></span></li></ul><p class="line862">We can also use <tt class="backtick">rosparam&nbsp;get&nbsp;/</tt> to show us the contents of the entire Parameter Server.  <span class="anchor" id="line-178"></span><span class="anchor" id="line-179"></span><span class="anchor" id="line-180"></span><pre><span class="anchor" id="line-1-22"></span>$ rosparam get /</pre><span class="anchor" id="line-181"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-182"></span><span class="anchor" id="line-183"></span><span class="anchor" id="line-184"></span><span class="anchor" id="line-185"></span><span class="anchor" id="line-186"></span><span class="anchor" id="line-187"></span><span class="anchor" id="line-188"></span><span class="anchor" id="line-189"></span><span class="anchor" id="line-190"></span><span class="anchor" id="line-191"></span><span class="anchor" id="line-192"></span><span class="anchor" id="line-193"></span><span class="anchor" id="line-194"></span><span class="anchor" id="line-195"></span><span class="anchor" id="line-196"></span><pre><span class="anchor" id="line-1-23"></span>rosdistro: 'noetic
+<span class="anchor" id="line-2-8"></span>
+<span class="anchor" id="line-3-7"></span>  '
+<span class="anchor" id="line-4-7"></span>roslaunch:
+<span class="anchor" id="line-5-7"></span>  uris:
+<span class="anchor" id="line-6-6"></span>    host_nxt__43407: http://nxt:43407/
+<span class="anchor" id="line-7-4"></span>rosversion: '1.15.5
+<span class="anchor" id="line-8-3"></span>
+<span class="anchor" id="line-9-3"></span>  '
+<span class="anchor" id="line-10-3"></span>run_id: 7ef687d8-9ab7-11ea-b692-fcaa1494dbf9
+<span class="anchor" id="line-11-3"></span>turtlesim:
+<span class="anchor" id="line-12-3"></span>  background_b: 255
+<span class="anchor" id="line-13-3"></span>  background_g: 86
+<span class="anchor" id="line-14-2"></span>  background_r: 69</pre><span class="anchor" id="line-197"></span><span class="anchor" id="line-198"></span></li></ul><p class="line862">You may wish to store this in a file so that you can reload it at another time. This is easy using <tt class="backtick">rosparam</tt>: <span class="anchor" id="line-199"></span>
+<h3 id="rosparam_dump_and_rosparam_load">rosparam dump and rosparam load</h3>
+<span class="anchor" id="line-200"></span><p class="line874">Usage: <span class="anchor" id="line-201"></span><span class="anchor" id="line-202"></span><span class="anchor" id="line-203"></span><span class="anchor" id="line-204"></span><pre><span class="anchor" id="line-1-24"></span>rosparam dump [file_name] [namespace]
+<span class="anchor" id="line-2-9"></span>rosparam load [file_name] [namespace]</pre><span class="anchor" id="line-205"></span><span class="anchor" id="line-206"></span><p class="line874">Here we write all the parameters to the file params.yaml <span class="anchor" id="line-207"></span><span class="anchor" id="line-208"></span><span class="anchor" id="line-209"></span><pre><span class="anchor" id="line-1-25"></span>$ rosparam dump params.yaml</pre><span class="anchor" id="line-210"></span><span class="anchor" id="line-211"></span><p class="line862">You can even load these yaml files into new namespaces, e.g. <tt class="backtick">copy_turtle</tt>: <span class="anchor" id="line-212"></span><span class="anchor" id="line-213"></span><span class="anchor" id="line-214"></span><span class="anchor" id="line-215"></span><pre><span class="anchor" id="line-1-26"></span>$ rosparam load params.yaml copy_turtle
+<span class="anchor" id="line-2-10"></span>$ rosparam get /copy_turtle/turtlesim/background_b</pre><span class="anchor" id="line-216"></span><ul><li style="list-style-type:none"><span class="anchor" id="line-217"></span><span class="anchor" id="line-218"></span><pre><span class="anchor" id="line-1-27"></span>255</pre><span class="anchor" id="line-219"></span><span class="anchor" id="line-220"></span></li></ul><p class="line862">Now that you understand how ROS services and params work, let's  <a href="https://wiki.ros.org/ROS/Tutorials/UsingRqtconsoleRoslaunch">try using rqt_console and roslaunch</a> <span class="anchor" id="line-221"></span>
+<h2 id="Video_Demonstration">Video Demonstration</h2>
+<span class="anchor" id="line-222"></span><span class="anchor" id="line-223"></span><p class="line874">Watch the video below to  understand how to use Services in different ways in ROS projects. <span class="anchor" id="line-224"></span><span class="anchor" id="line-225"></span><p class="line867"><center><iframe type="text/html" width="480" height="270" src="https://www.youtube-nocookie.com/embed/zQL0pEVZDKQ" frameborder="0" allowfullscreen></iframe></center> <span class="anchor" id="line-226"></span><span class="anchor" id="line-227"></span><p class="line867"><span class="anchor" id="line-228"></span><p class="line867"><span class="anchor" id="line-229"></span><p class="line867"><span class="anchor" id="line-230"></span><p class="line867"><span class="anchor" id="line-231"></span><span class="anchor" id="bottom"></span></div></div>
+<div id="pagebottom"></div>
+</div>
+
+<p id="pageinfo" class="info" lang="en" dir="ltr">Wiki: ROS/Tutorials/UnderstandingServicesParams  (last edited 2022-11-08 16:49:25 by <span title="Muhammad Luqman @ 103.138.11.11[103.138.11.11]"><a class="nonexistent" href="https://wiki.ros.org/Muhammad%20Luqman" title="Muhammad Luqman @ 103.138.11.11[103.138.11.11]">Muhammad Luqman</a></span>)</p>
+
+
+
+
+<div style="margin-top: 9px;" class="footer">
+Except where otherwise noted, the ROS wiki is licensed under the <br /><a href="http://creativecommons.org/licenses/by/3.0/">Creative Commons Attribution 3.0</a>
+<hr style="margin-top: 10px;">
+<div class="row">
+  <div class="col-md-4 col-md-offset-4">
+<a href="https://www.openrobotics.org/"><img style="margin-top: -1px;" src="https://wiki.ros.org/custom/images/brought_by_horiz.png"></p></a>
+  </div>
+</div>
+</div>
+
+  </div></div> <!-- /#dpage-inner, /#dpage -->
+
+
+</body>
+</html>
+
