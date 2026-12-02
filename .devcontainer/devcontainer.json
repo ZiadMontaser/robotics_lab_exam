@@ -11,7 +11,10 @@
   "runArgs": [
     "--network=host",
     "--ipc=host",
-    "--device=/dev/dri"
+    "--device=/dev/dri",
+    // Hard cap: if something inside runs away, it gets killed inside the container instead of freezing the host
+    "--memory=6g",
+    "--memory-swap=8g"
   ],
   "mounts": [
     "source=/tmp/.X11-unix,target=/tmp/.X11-unix,type=bind"
@@ -26,19 +29,59 @@
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-vscode.cpptools",
-        "ms-python.python",
-        "ms-iot.vscode-ros",
-        "redhat.vscode-xml"
+        "ms-vscode.cpptools",            // C++ (Tag Parser mode below keeps it light)
+        "ms-python.python",              // Python + Pylance
+        "ms-python.debugpy",             // Python debugger (step through rospy nodes)
+        "redhat.vscode-xml",             // .launch files, package.xml
+        "redhat.vscode-yaml",            // rosparam .yaml files
+        "twxs.cmake",                    // CMakeLists.txt highlighting/completion (no CMake Tools overhead)
+        "ajshort.msg",                   // .msg / .srv / .action syntax
+        "smilerobotics.urdf",            // URDF/xacro syntax + preview
+        "usernamehw.errorlens",          // show errors inline (handy for Python typos)
+        "ms-vscode.live-server",         // open docs/ros_wiki/index.html inside VS Code
+        "Ranch-Hand-Robotics.rde-ros-1", // ROS1 extension (maintained fork of ms-iot.vscode-ros): roslaunch/rosrun commands, launch debugging
+        "sweilz.ros-snippets"            // rospy/roscpp/launch snippets (publisher, subscriber, node boilerplate)
       ],
       "settings": {
         "terminal.integrated.defaultProfile.linux": "bash",
-        "python.analysis.extraPaths": ["/opt/ros/noetic/lib/python3/dist-packages"],
+        "ros.distro": "noetic",
+        "python.defaultInterpreterPath": "/usr/bin/python3",
+        "files.associations": { "*.launch": "xml", "*.test": "xml" },
+        "remote.autoForwardPorts": false,
+        "remote.restoreForwardedPorts": false,
+        "python.analysis.extraPaths": [
+          "/opt/ros/noetic/lib/python3/dist-packages",          // rospy, std_msgs, geometry_msgs, turtlesim, ...
+          "/workspaces/lab_exam/catkin_ws/devel/lib/python3/dist-packages" // your own .msg/.srv (after catkin_make)
+        ],
+        "python.autoComplete.extraPaths": [
+          "/opt/ros/noetic/lib/python3/dist-packages",
+          "/workspaces/lab_exam/catkin_ws/devel/lib/python3/dist-packages"
+        ],
+        "python.analysis.autoImportCompletions": true,
+        // Index only the ROS packages one level deeper so auto-import finds e.g. `from geometry_msgs.msg import Twist`.
+        // Do NOT use name "" (= every package): Pylance then indexes all ~6.5k system .py files (PyQt5, vtk, cv2...) and eats GBs of RAM.
+        "python.analysis.packageIndexDepths": [
+          { "name": "rospy", "depth": 2 },
+          { "name": "std_msgs", "depth": 2 },
+          { "name": "std_srvs", "depth": 2 },
+          { "name": "geometry_msgs", "depth": 2 },
+          { "name": "sensor_msgs", "depth": 2 },
+          { "name": "nav_msgs", "depth": 2 },
+          { "name": "turtlesim", "depth": 2 },
+          { "name": "actionlib_msgs", "depth": 2 },
+          { "name": "tf", "depth": 2 }
+        ],
+        "C_Cpp.intelliSenseEngine": "Tag Parser",
         "C_Cpp.default.includePath": [
           "/opt/ros/noetic/include/**",
           "/workspaces/lab_exam/catkin_ws/devel/include/**",
           "/workspaces/lab_exam/catkin_ws/src/**"
-        ]
+        ],
+        "files.watcherExclude": {
+          "**/build/**": true,
+          "**/devel/**": true,
+          "**/log/**": true
+        }
       }
     }
   }
